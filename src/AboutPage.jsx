@@ -53,6 +53,8 @@ const ABOUT = {
     facebook: '',                                             // ✏️ link Facebook (để trống nếu không có)
     hours: 'Hỗ trợ mỗi ngày, 7:00 – 21:30',
     mapQuery: 'xã Bình Châu, Hồ Chí Minh',                       // ✏️ từ khóa tìm trên Google Maps
+	mapEmbed: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3922.40571174424!2d107.54022301166607!3d10.54739066333092!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3175bdc34eb4e593%3A0xf97a7c3f12e3f6c4!2zQ2jDuiBQaMawxqFuZ19zdGF5!5e0!3m2!1sen!2sjp!4v1796529566569!5m2!1sen!2sjp',   // ✏️ link nhúng bản đồ (https://www.google.com/maps/embed?pb=...)
+    mapLink: 'https://maps.app.goo.gl/qq5socquKH3Qm8jU7',   // ✏️ link Google Maps thường (để mở app chỉ đường)
   },
 }
 
@@ -196,12 +198,19 @@ function AboutPage({ onBook }) {
           </div>
         </div>
 
-        <iframe
+		<iframe
           title="Bản đồ"
-          src={`https://www.google.com/maps?q=${encodeURIComponent(c.mapQuery)}&output=embed`}
+          src={c.mapEmbed || `https://www.google.com/maps?q=${encodeURIComponent(c.mapQuery)}&output=embed`}
           loading="lazy"
           style={{ width: '100%', height: '320px', border: 0, borderRadius: '16px' }}
         />
+        {c.mapLink && (
+          <p style={{ textAlign: 'center', marginTop: '12px' }}>
+            <a href={c.mapLink} target="_blank" rel="noreferrer" style={{ color: '#FF385C', fontWeight: '600', textDecoration: 'none' }}>
+              📍 Mở trong Google Maps để chỉ đường
+            </a>
+          </p>
+        )}
       </Section>
 
       {/* ---------- NÚT ĐẶT PHÒNG ---------- */}

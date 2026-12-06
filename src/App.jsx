@@ -714,6 +714,14 @@ function App() {
                     </div>
                     <div style={{ color: '#717171', fontSize: '14px', marginTop: '4px' }}>Thành phố: {item.city}</div>
                     <div style={{ fontSize: '15px', fontWeight: '600', marginTop: '6px' }}>{parseFloat(item.price_per_night).toLocaleString('vi-VN')} VND/đêm/người</div>
+					{item.is_available && (
+                      <button
+                        onClick={(e) => { e.stopPropagation(); openHomestayDetail(item) }}
+                        style={{ marginTop: '12px', padding: '12px', width: '100%', backgroundColor: 'white', color: '#222222', border: '1px solid #222222', borderRadius: '10px', fontSize: '15px', fontWeight: '600', cursor: 'pointer' }}
+                      >
+                        Xem chi tiết
+                      </button>
+                    )}
                   </div>
                 ))}
               </div>
